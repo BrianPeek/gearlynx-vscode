@@ -112,18 +112,30 @@
       ]
     },
     "breakpoints": [
-      { "language": "c" },
-      { "language": "cpp" },
-      { "language": "asm" }
+      {
+        "language": "c"
+      },
+      {
+        "language": "cpp"
+      },
+      {
+        "language": "asm"
+      }
     ],
     "debuggers": [
       {
         "type": "gearlynx",
         "label": "Gearlynx Debugger",
-        "languages": ["c", "cpp", "asm"],
+        "languages": [
+          "c",
+          "cpp",
+          "asm"
+        ],
         "configurationAttributes": {
           "launch": {
-            "required": ["rom"],
+            "required": [
+              "rom"
+            ],
             "properties": {
               "rom": {
                 "type": "string",
@@ -149,7 +161,9 @@
               },
               "sourceRoots": {
                 "type": "array",
-                "items": { "type": "string" },
+                "items": {
+                  "type": "string"
+                },
                 "description": "Additional directories to search for source files referenced in debug info.",
                 "default": []
               },
@@ -169,7 +183,12 @@
               },
               "staleSourceAction": {
                 "type": "string",
-                "enum": ["prompt", "build", "warn", "ignore"],
+                "enum": [
+                  "prompt",
+                  "build",
+                  "warn",
+                  "ignore"
+                ],
                 "enumDescriptions": [
                   "Ask whether to build before continuing the launch.",
                   "Build and continue the launch without asking.",
@@ -198,7 +217,9 @@
               },
               "sourceRoots": {
                 "type": "array",
-                "items": { "type": "string" },
+                "items": {
+                  "type": "string"
+                },
                 "description": "Additional directories to search for source files.",
                 "default": []
               },
@@ -251,7 +272,12 @@
         },
         "gearlynxDebug.staleSourceAction": {
           "type": "string",
-          "enum": ["prompt", "build", "warn", "ignore"],
+          "enum": [
+            "prompt",
+            "build",
+            "warn",
+            "ignore"
+          ],
           "enumDescriptions": [
             "Ask whether to build before continuing the launch.",
             "Build and continue the launch without asking.",
@@ -263,7 +289,10 @@
         },
         "gearlynxDebug.traceOutput": {
           "type": "string",
-          "enum": ["memory", "disk"],
+          "enum": [
+            "memory",
+            "disk"
+          ],
           "enumDescriptions": [
             "Keep recent trace entries in memory.",
             "Write the full trace to disk and retain the latest 100K entries in memory. Requires Gearlynx 1.2.27 or later."
@@ -273,7 +302,13 @@
         },
         "gearlynxDebug.traceMemorySize": {
           "type": "string",
-          "enum": ["100K", "500K", "1M", "2M", "5M"],
+          "enum": [
+            "100K",
+            "500K",
+            "1M",
+            "2M",
+            "5M"
+          ],
           "enumDescriptions": [
             "Preallocate approximately 9.2 MiB.",
             "Preallocate approximately 45.8 MiB.",
@@ -286,7 +321,15 @@
         },
         "gearlynxDebug.traceDiskSize": {
           "type": "string",
-          "enum": ["10MB", "50MB", "100MB", "250MB", "500MB", "1GB", "unbounded"],
+          "enum": [
+            "10MB",
+            "50MB",
+            "100MB",
+            "250MB",
+            "500MB",
+            "1GB",
+            "unbounded"
+          ],
           "default": "100MB",
           "description": "Maximum disk trace file size. Requires Gearlynx 1.2.27 or later."
         },
@@ -359,9 +402,14 @@
     "@eslint/js": "^10.0.0",
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.87.0",
-    "@vscode/vsce": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
     "eslint": "^10.0.0",
     "typescript": "^5.0.0",
     "typescript-eslint": "^8.0.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.10"
+    }
   }
 }
