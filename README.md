@@ -4,6 +4,8 @@ A Visual Studio Code debugger extension for Atari Lynx games using the [Gearlynx
 
 **[Install from the VS Marketplace](https://marketplace.visualstudio.com/items?itemName=ganksoft.gearlynx-debugger)**
 
+_Developed with the assistance of AI tooling._
+
 ![Gearlynx Debugger debugging an Atari Lynx game in VSCode: live screen viewer, CPU registers, watch expressions, call stack, and a source breakpoint](images/glvs-sample.png)
 
 ## Features
