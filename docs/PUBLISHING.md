@@ -47,7 +47,7 @@ Either use the "GitHub Actions deploying Azure resources" scenario, or "Other
 issuer" to type the values directly. The stored values must be exactly:
 
 - Issuer:   `https://token.actions.githubusercontent.com`
-- Subject:  `repo:ganksoft/gearlynx-vscode:environment:release`
+- Subject:  `repo:BrianPeek@2321675/gearlynx-vscode@1278602520:environment:release`
 - Audience: `api://AzureADTokenExchange`
 
 The Subject is the single most error-prone value -- see Gotchas below.
@@ -103,9 +103,11 @@ Use action versions that run on Node 24 (`azure/login@v3`,
   The subject GitHub presents uses the real owner/repo login case and the real
   environment name. Error `AADSTS7002138 ... matches with case-insensitive
   comparison, but not with case-sensitive comparison` means a case mismatch.
-  We renamed the GitHub org to lowercase `ganksoft` so the presented subject is
-  `repo:ganksoft/gearlynx-vscode:environment:release`; the federated credential
-  must match byte-for-byte.
+  The federated credential must match byte-for-byte.
+- Immutable subjects: since the transfer to `BrianPeek`, GitHub puts numeric owner
+  and repo IDs in the subject. Get the current prefix (`sub_claim_prefix`) with
+  `gh api repos/BrianPeek/gearlynx-vscode/actions/oidc/customization/sub` and
+  append `:environment:release`. Check it again if the repo is moved or renamed.
 - The "GitHub Actions" federated-credential scenario form may lowercase the
   Organization field on save. If the case is wrong, recreate with the "Other
   issuer" scenario and type the subject manually.
@@ -122,5 +124,5 @@ Use action versions that run on Node 24 (`azure/login@v3`,
 Run the helper script (see its `-?` help), or substitute throughout: the
 org/repo in the Subject, the publisher name in step 4, and the
 `AZURE_CLIENT_ID`/`AZURE_TENANT_ID` values. Keep the Environment name and the
-federated Subject in sync, and keep everything lowercase to avoid the
-case-sensitivity trap.
+federated Subject in sync. The script reads the Subject prefix from GitHub. If
+you set it up by hand, get the prefix as described in Gotchas.

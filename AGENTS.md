@@ -85,7 +85,7 @@ Additive changes (new optional fields/commands) do not require a bump.
 2. Bump `version` in `package.json` (SemVer).
 3. Add a `CHANGELOG.md` entry -- keep each entry to one line, two at most. When the
    change came from someone else's pull request, credit them at the end of the entry:
-   `by [@user](https://github.com/user) in [#N](https://github.com/ganksoft/gearlynx-vscode/pull/N)`.
+   `by [@user](https://github.com/user) in [#N](https://github.com/BrianPeek/gearlynx-vscode/pull/N)`.
    Use full links, not bare `@user`/`#N` -- the Marketplace Changelog tab does not autolink them.
 4. Commit, then tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
@@ -94,7 +94,7 @@ ID via GitHub OIDC** (no PAT): the job runs in the `release` environment, calls
 `azure/login` with the `AZURE_CLIENT_ID` and `AZURE_TENANT_ID` repository
 **variables**, then `vsce publish --azure-credential`. The matching app
 registration must have a federated credential for
-`repo:ganksoft/gearlynx-vscode:environment:release` and be a member of the
+`repo:BrianPeek@2321675/gearlynx-vscode@1278602520:environment:release` and be a member of the
 `ganksoft` Marketplace publisher. Do not put tokens in code or commits.
 
 The full one-time identity setup (app registration, federated credential,

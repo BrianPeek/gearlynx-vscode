@@ -9,7 +9,7 @@ receives fixes. There are no maintenance branches for older releases.
 ## Reporting a Vulnerability
 
 Please report security issues privately through GitHub's
-[**Report a vulnerability**](https://github.com/ganksoft/gearlynx-vscode/security/advisories/new)
+[**Report a vulnerability**](https://github.com/BrianPeek/gearlynx-vscode/security/advisories/new)
 form. Do not open a public issue for a suspected vulnerability.
 
 This is a small project maintained in spare time. Reports are handled on a best-effort

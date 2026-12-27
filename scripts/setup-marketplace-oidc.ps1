@@ -26,8 +26,7 @@
     - Permission to create app registrations in the tenant.
 
 .PARAMETER GitHubOwner
-    GitHub org/user login, exact case as GitHub stores it (e.g. ganksoft).
-    Lowercase is strongly recommended to avoid the OIDC subject case trap.
+    GitHub org/user login (e.g. BrianPeek).
 
 .PARAMETER GitHubRepo
     Repository name (e.g. gearlynx-vscode).
@@ -45,7 +44,7 @@
     provisions the service principal into that org via REST.
 
 .EXAMPLE
-    ./setup-marketplace-oidc.ps1 -GitHubOwner ganksoft -GitHubRepo gearlynx-vscode `
+    ./setup-marketplace-oidc.ps1 -GitHubOwner BrianPeek -GitHubRepo gearlynx-vscode `
         -AppDisplayName gearlynx-vscode-publisher -AzureDevOpsOrg ganksoft
 #>
 
@@ -64,7 +63,6 @@ $ErrorActionPreference = 'Stop'
 $AzureDevOpsResource = '499b84ac-1321-427f-aa17-267ca6975798'
 $Issuer   = 'https://token.actions.githubusercontent.com'
 $Audience = 'api://AzureADTokenExchange'
-$Subject  = "repo:$GitHubOwner/$GitHubRepo:environment:$Environment"
 
 function Require-Cli([string] $name) {
     if (-not (Get-Command $name -ErrorAction SilentlyContinue)) {
@@ -79,10 +77,13 @@ function Warn([string] $msg)  { Write-Host "[!] $msg" -ForegroundColor Yellow }
 Require-Cli az
 Require-Cli gh
 
-if ($GitHubOwner -cne $GitHubOwner.ToLower()) {
-    Warn "GitHubOwner '$GitHubOwner' is not lowercase. GitHub presents the OIDC"
-    Warn "subject using the real login case; a mismatch causes AADSTS7002138."
+# Ask GitHub for the prefix: it can include numeric owner/repo IDs, and Entra
+# matches the subject case-sensitively.
+$SubjectPrefix = (gh api "repos/$GitHubOwner/$GitHubRepo/actions/oidc/customization/sub" --jq '.sub_claim_prefix // empty')
+if ($LASTEXITCODE -ne 0 -or -not $SubjectPrefix) {
+    throw "Could not read the OIDC subject prefix for $GitHubOwner/$GitHubRepo from GitHub."
 }
+$Subject = "${SubjectPrefix}:environment:${Environment}"
 
 Info "Subject that GitHub will present (federated credential must match exactly):"
 Write-Host "    $Subject"
